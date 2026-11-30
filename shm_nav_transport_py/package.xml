@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<package format="3">
+  <name>shm_nav_transport_py</name>
+  <version>1.0.0</version>
+  <description>Python shared-memory occupancy-grid and costmap endpoints.</description>
+  <maintainer email="maik.knof@gmx.de">Maik Knof</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>python3-setuptools</buildtool_depend>
+  <depend>rclpy</depend>
+  <depend>nav_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>shm_nav_transport_interfaces</depend>
+  <depend>shm_transport_py</depend>
+  <test_depend>python3-pytest</test_depend>
+  <export>
+    <build_type>ament_python</build_type>
+  </export>
+</package>

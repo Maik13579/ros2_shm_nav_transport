@@ -1,0 +1,8 @@
+<library path="shm_nav_transport_rviz">
+  <class name="shm_nav_transport_rviz/ShmOccupancyGrid" type="shm_nav_transport_rviz::ShmOccupancyGridDisplay" base_class_type="rviz_common::Display">
+    <description>Occupancy grids received through shared memory.</description>
+  </class>
+  <class name="shm_nav_transport_rviz/ShmCostmap" type="shm_nav_transport_rviz::ShmCostmapDisplay" base_class_type="rviz_common::Display">
+    <description>Raw costmap snapshots received through shared memory.</description>
+  </class>
+</library>

@@ -1,0 +1,28 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<package format="3">
+  <name>shm_nav_transport_test</name>
+  <version>1.0.0</version>
+  <description>Cross-language grid transport and Nav2 plugin integration tests.</description>
+  <maintainer email="maik.knof@gmx.de">Maik Knof</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <test_depend>ament_cmake_gtest</test_depend>
+  <test_depend>ament_cmake_pytest</test_depend>
+  <test_depend>rclcpp</test_depend>
+  <test_depend>rclpy</test_depend>
+  <test_depend>nav_msgs</test_depend>
+  <test_depend>nav2_msgs</test_depend>
+  <test_depend>nav2_costmap_2d</test_depend>
+  <test_depend>pluginlib</test_depend>
+  <test_depend>rviz_common</test_depend>
+  <test_depend>shm_nav_transport</test_depend>
+  <test_depend>shm_nav_transport_py</test_depend>
+  <test_depend>shm_nav_transport_interfaces</test_depend>
+  <test_depend>shm_nav_transport_rviz</test_depend>
+  <test_depend>nav2_shm_costmap</test_depend>
+  <test_depend>shm_transport</test_depend>
+  <test_depend>shm_transport_py</test_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

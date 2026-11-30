@@ -1,0 +1,19 @@
+/**:
+  ros__parameters:
+    common:
+      direction: ros_to_shm
+      input_topic: map
+      output_topic: map
+    ros_qos:
+      reliable: true
+      transient_local: true
+      depth: 1
+    shm_qos:
+      reliable: true
+      transient_local: true
+      depth: 1
+    shm:
+      slot_count: 8
+      slot_size_bytes: 0
+      allow_resize: true
+      name_prefix: ros2_shm_nav_relay

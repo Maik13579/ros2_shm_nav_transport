@@ -1,0 +1,14 @@
+<library path="nav2_shm_costmap">
+  <class name="nav2_shm_costmap::ShmOccupancyGridLayer" type="nav2_shm_costmap::ShmOccupancyGridLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Static-style layer receiving shared-memory occupancy grids.</description>
+  </class>
+  <class name="nav2_shm_costmap::ShmCostmapLayer" type="nav2_shm_costmap::ShmCostmapLayer" base_class_type="nav2_costmap_2d::Layer">
+    <description>Static-style layer receiving shared-memory raw costs.</description>
+  </class>
+  <class name="nav2_shm_costmap::ShmCostmapPublisher" type="nav2_shm_costmap::ShmCostmapPublisher" base_class_type="nav2_costmap_2d::Layer">
+    <description>Final filter exporting the completed raw costmap through SHM.</description>
+  </class>
+  <class name="nav2_shm_costmap::ShmOccupancyGridPublisher" type="nav2_shm_costmap::ShmOccupancyGridPublisher" base_class_type="nav2_costmap_2d::Layer">
+    <description>Final filter exporting the completed grid as translated occupancy through SHM.</description>
+  </class>
+</library>

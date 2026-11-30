@@ -1,0 +1,37 @@
+global_costmap:
+  global_costmap:
+    ros__parameters:
+      global_frame: map
+      robot_base_frame: base_link
+      track_unknown_space: true
+      lethal_cost_threshold: 100
+      unknown_cost_value: 255
+      trinary_costmap: true
+      use_maximum: false
+      plugins: [shared_map, inflation_layer]
+      shared_map:
+        plugin: nav2_shm_costmap::ShmOccupancyGridLayer
+        map_topic: /map
+        map_subscribe_transient_local: true
+        metadata_reliable: true
+      inflation_layer:
+        plugin: nav2_costmap_2d::InflationLayer
+        inflation_radius: 0.55
+      filters: [shared_output]
+      shared_output:
+        plugin: nav2_shm_costmap::ShmCostmapPublisher
+        topic: /global_costmap/costmap
+        publish_frequency: 5.0
+        slot_count: 4
+        allow_resize: true
+
+local_costmap:
+  local_costmap:
+    ros__parameters:
+      filters: [shared_output]
+      shared_output:
+        plugin: nav2_shm_costmap::ShmCostmapPublisher
+        topic: /local_costmap/costmap
+        publish_frequency: 5.0
+        slot_count: 4
+        allow_resize: true

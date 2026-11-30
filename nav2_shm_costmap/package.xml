@@ -1,0 +1,20 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<package format="3">
+  <name>nav2_shm_costmap</name>
+  <version>1.0.0</version>
+  <description>Shared-memory Nav2 static-style grid layers and visualization exporters.</description>
+  <maintainer email="maik.knof@gmx.de">Maik Knof</maintainer>
+  <license>Apache-2.0</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <depend>nav2_costmap_2d</depend>
+  <depend>pluginlib</depend>
+  <depend>rclcpp</depend>
+  <depend>nav_msgs</depend>
+  <depend>nav2_msgs</depend>
+  <depend>shm_nav_transport</depend>
+  <depend>shm_nav_transport_interfaces</depend>
+  <depend>shm_transport</depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>
