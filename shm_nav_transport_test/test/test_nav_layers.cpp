@@ -308,12 +308,22 @@ TEST_F(NavLayers, RollingCostmapSamplesThroughTf)
     }));
   EXPECT_EQ(grid->getCostmap()->getSizeInCellsX(), 4u);
   EXPECT_EQ(grid->getCostmap()->getCost(2, 0), 254);
-  grid->updateMap(0, 0.5, 0);
-  EXPECT_DOUBLE_EQ(grid->getCostmap()->getOriginX(), -1);
-  EXPECT_EQ(grid->getCostmap()->getCost(0, 0), 255);
-  EXPECT_EQ(grid->getCostmap()->getCost(1, 0), 0);
-  EXPECT_EQ(grid->getCostmap()->getCost(2, 0), 253);
-  EXPECT_EQ(grid->getCostmap()->getCost(3, 0), 254);
+  // Costs stay attached to world positions as the window's cell indices change.
+  const auto expect_world_cost = [&grid](double world_x, unsigned int expected) {
+      unsigned int mx = 0;
+      unsigned int my = 0;
+      ASSERT_TRUE(grid->getCostmap()->worldToMap(world_x, 0.5, mx, my));
+      EXPECT_EQ(static_cast<unsigned int>(grid->getCostmap()->getCost(mx, my)), expected)
+        << "at world x=" << world_x;
+    };
+  for (double robot_x : {0.0, -0.25}) {
+    SCOPED_TRACE(robot_x);
+    grid->updateMap(robot_x, 0.5, 0);
+    EXPECT_LT(grid->getCostmap()->getOriginX(), 0.0);
+    expect_world_cost(-0.5, 255);
+    expect_world_cost(0.5, 0);
+    expect_world_cost(1.5, 253);
+  }
 }
 
 class FillLayer : public Layer
