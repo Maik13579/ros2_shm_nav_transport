@@ -197,6 +197,16 @@ void ShmStaticLayer::updateBounds(
     refresh_ = false;
   }
   StaticLayer::updateBounds(x, y, yaw, min_x, min_y, max_x, max_y);
+  if (layered_costmap_->isRolling() && map_received_) {
+    // Bounds are in the master's global frame even when the source grid is not.
+    const auto * master = layered_costmap_->getCostmap();
+    *min_x = std::min(*min_x, master->getOriginX());
+    *min_y = std::min(*min_y, master->getOriginY());
+    *max_x = std::max(*max_x,
+      master->getOriginX() + master->getSizeInCellsX() * master->getResolution());
+    *max_y = std::max(*max_y,
+      master->getOriginY() + master->getSizeInCellsY() * master->getResolution());
+  }
 }
 }  // namespace nav2_shm_costmap
 

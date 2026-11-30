@@ -23,6 +23,7 @@
 #include <nav2_shm_costmap/shm_publishers.hpp>
 #include <shm_nav_transport/shm_publisher.hpp>
 #include <tf2_ros/buffer.h>
+#include <tf2_ros/transform_listener.h>
 
 using namespace std::chrono_literals;
 using nav2_costmap_2d::Layer;
@@ -286,6 +287,8 @@ TEST_F(NavLayers, MaximumMergeKeepsUnknownTransparent)
 TEST_F(NavLayers, RollingCostmapSamplesThroughTf)
 {
   set("shared.map_topic", std::string("/raw_rolling"));
+  // Timeout-based lookups require an executor servicing the TF subscriptions.
+  tf2_ros::TransformListener listener(*buffer, true);
   auto grid = parent(true);
   auto layer = std::make_shared<nav2_shm_costmap::ShmCostmapLayer>();
   geometry_msgs::msg::TransformStamped transform;
@@ -305,6 +308,12 @@ TEST_F(NavLayers, RollingCostmapSamplesThroughTf)
     }));
   EXPECT_EQ(grid->getCostmap()->getSizeInCellsX(), 4u);
   EXPECT_EQ(grid->getCostmap()->getCost(2, 0), 254);
+  grid->updateMap(0, 0.5, 0);
+  EXPECT_DOUBLE_EQ(grid->getCostmap()->getOriginX(), -1);
+  EXPECT_EQ(grid->getCostmap()->getCost(0, 0), 255);
+  EXPECT_EQ(grid->getCostmap()->getCost(1, 0), 0);
+  EXPECT_EQ(grid->getCostmap()->getCost(2, 0), 253);
+  EXPECT_EQ(grid->getCostmap()->getCost(3, 0), 254);
 }
 
 class FillLayer : public Layer
